@@ -1,0 +1,1133 @@
+# Laptop-photos
+this page contains all the codes for snopitech Laptop photos section
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laptop Gallery | Refurbished Laptops & Notebooks</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding-top: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.8)), url('https://images.unsplash.com/photo-1496181133206-80ce9b88a853?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem;
+            margin-bottom: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .hero h1 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            color: #ffffff;
+        }
+        
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 1.5rem;
+            opacity: 0.95;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+            color: #f0f0f0;
+        }
+        
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .hero-btn {
+            background-color: #3498db;
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+            text-decoration: none;
+        }
+        
+        .hero-btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .btn-previous {
+            background-color: #f39c12;
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+            text-decoration: none;
+        }
+        
+        .btn-previous:hover {
+            background-color: #d68910;
+            transform: translateY(-2px);
+        }
+        
+        .filter-section {
+            background-color: white;
+            padding: 1.2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+        
+        .filter-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+            justify-content: center;
+        }
+        
+        .filter-btn {
+            background-color: #ecf0f1;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+        
+        .filter-btn:hover {
+            background-color: #d5dbdd;
+        }
+        
+        .filter-btn.active {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .search-box {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .search-box input {
+            padding: 0.6rem 1rem 0.6rem 2.5rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            width: 100%;
+            font-size: 0.95rem;
+        }
+        
+        .search-box i {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #7f8c8d;
+        }
+        
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .laptop-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .laptop-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+        
+        .laptop-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+            border-bottom: 3px solid #3498db;
+            background-color: #f8f9fa;
+        }
+        
+        .laptop-info {
+            padding: 1.2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .laptop-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            color: #2c3e50;
+        }
+        
+        .laptop-specs {
+            margin: 0.8rem 0;
+            font-size: 0.9rem;
+            color: #555;
+            flex-grow: 1;
+        }
+        
+        .spec-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.4rem;
+            padding-bottom: 0.3rem;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .spec-label {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .laptop-actions {
+            margin-top: 1rem;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .btn-details {
+            background-color: #3498db;
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .btn-details:hover {
+            background-color: #2980b9;
+        }
+        
+        /* Modal Styles - Side-by-side layout */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 8px;
+            max-width: 1200px;
+            width: 95%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 2rem;
+            color: white;
+            cursor: pointer;
+            z-index: 1001;
+            background: rgba(0, 0, 0, 0.7);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-body {
+            display: flex;
+            flex-direction: column;
+            padding: 1.5rem;
+        }
+        
+        @media (min-width: 992px) {
+            .modal-body {
+                flex-direction: row;
+                gap: 2rem;
+            }
+        }
+        
+        .modal-images {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .main-image-container {
+            margin-bottom: 1rem;
+        }
+        
+        .main-image {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 6px;
+            background-color: #f8f9fa;
+        }
+        
+        .thumbnail-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.5rem;
+        }
+        
+        .thumbnail {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .thumbnail:hover {
+            transform: scale(1.05);
+            border-color: #3498db;
+        }
+        
+        .thumbnail.active {
+            border-color: #3498db;
+            transform: scale(1.05);
+        }
+        
+        .modal-details {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .modal-details h2 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .modal-specs {
+            margin: 1rem 0;
+        }
+        
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .btn-shop {
+            background-color: #27ae60;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            flex: 1;
+        }
+        
+        .btn-shop:hover {
+            background-color: #219653;
+        }
+        
+        .btn-close-modal {
+            background-color: #e74c3c;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            flex: 1;
+        }
+        
+        .btn-close-modal:hover {
+            background-color: #c0392b;
+        }
+        
+        /* Mobile Responsive Styles */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 2rem 1rem;
+                margin-bottom: 1.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .hero-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .gallery {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+            
+            .modal-body {
+                flex-direction: column;
+            }
+            
+            .modal-actions {
+                flex-direction: column;
+            }
+            
+            .thumbnail-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 768px) and (max-width: 1024px) {
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .thumbnail-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        /* No results message */
+        .no-results {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 3rem;
+            color: #7f8c8d;
+        }
+        
+        .no-results i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        
+        /* Image counter */
+        .image-counter {
+            text-align: center;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            color: #7f8c8d;
+        }
+        
+        /* Laptop-specific colors */
+        .laptop-badge {
+            display: inline-block;
+            padding: 0.2rem 0.5rem;
+            background-color: #9b59b6;
+            color: white;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+        
+        /* Price styling */
+        .price {
+            color: #e74c3c;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="container">
+            <h1>Laptop Gallery</h1>
+            <p>Browse our extensive collection of certified refurbished laptops and notebooks. All equipment is thoroughly tested, cleaned, and comes with a warranty.</p>
+            <div class="hero-actions">
+                <button class="hero-btn" id="viewAllBtn">View All Laptops</button>
+                <a href="https://snopitechstore.online/more-products/" class="btn-previous" target="_blank">
+                    <i class="fas fa-arrow-left"></i> Back to Featured Products
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <main class="container">
+        <section class="filter-section">
+            <div class="filter-group">
+                <button class="filter-btn active" data-filter="all">All Laptops</button>
+                <button class="filter-btn" data-filter="dell">Dell</button>
+                <button class="filter-btn" data-filter="hp">HP</button>
+                <button class="filter-btn" data-filter="lenovo">Lenovo</button>
+                <button class="filter-btn" data-filter="apple">Apple</button>
+                <button class="filter-btn" data-filter="asus">ASUS</button>
+                <button class="filter-btn" data-filter="gaming">Gaming</button>
+                <button class="filter-btn" data-filter="business">Business</button>
+                <button class="filter-btn" data-filter="ultrabook">Ultrabook</button>
+                <button class="filter-btn" data-filter="workstation">Workstation</button>
+            </div>
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search laptops by model, spec, or processor...">
+            </div>
+        </section>
+
+        <section class="gallery" id="laptopGallery">
+            <!-- Laptop cards will be generated by JavaScript -->
+        </section>
+    </main>
+
+    <!-- Modal for laptop details -->
+    <div class="modal" id="laptopModal">
+        <div class="close-modal" id="closeModal">&times;</div>
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="modal-images">
+                    <div class="main-image-container">
+                        <img id="mainImage" class="main-image" src="" alt="Laptop Main View">
+                    </div>
+                    <div class="thumbnail-grid" id="thumbnailGrid">
+                        <!-- Thumbnails will be generated by JavaScript -->
+                    </div>
+                    <div class="image-counter" id="imageCounter">Image 1 of 6</div>
+                </div>
+                <div class="modal-details">
+                    <h2 id="modalTitle">Dell XPS 13 9310 <span class="laptop-badge">Ultrabook</span></h2>
+                    <div class="modal-specs" id="modalSpecs">
+                        <!-- Specifications will be filled by JavaScript -->
+                    </div>
+                    <p id="modalDescription">This certified refurbished Dell XPS 13 features a stunning InfinityEdge display and powerful performance in an ultra-portable design.</p>
+                    <div class="modal-actions">
+                        <a href="https://snopitechstore.online/8-2/" target="_blank" class="btn-shop" id="shopNowBtn">
+                            <i class="fas fa-shopping-cart"></i> Shop Now
+                        </a>
+                        <button class="btn-close-modal" id="closeModalBtn">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Laptop data with 12 products and 6 images each
+        const laptops = [
+            {
+                id: 1,
+                brand: "dell",
+                type: "ultrabook",
+                name: "Dell XPS 13 9310",
+                images: [
+                    "https://snopitechstore.online/public-images/1.jpg",
+                    "https://snopitechstore.online/public-images/Dell XPS 13 9310 2.jpg",
+                    "https://snopitechstore.online/public-images/Dell XPS 13 9310 3.jpg",
+                    "https://snopitechstore.online/public-images/Dell XPS 13 9310 4.jpg",
+                    "https://snopitechstore.online/public-images/Dell XPS 13 9310 5.png",
+                    "https://snopitechstore.online/public-images/Dell XPS 13 9310 6.png"
+                ],
+                specs: {
+                    processor: "Intel Core i7-1165G7",
+                    ram: "16GB LPDDR4x",
+                    storage: "512GB NVMe SSD",
+                    display: "13.4\" FHD+ InfinityEdge",
+                    graphics: "Intel Iris Xe",
+                    condition: "Grade A Refurbished"
+                },
+                description: "This certified refurbished Dell XPS 13 features a stunning InfinityEdge display and powerful performance in an ultra-portable design."
+            },
+            {
+                id: 2,
+                brand: "apple",
+                type: "ultrabook",
+                name: "Apple MacBook Air M2",
+                images: [
+                    "https://snopitechstore.online/public-images/1.png",
+                    "https://snopitechstore.online/public-images/2.jpg",
+                    "https://snopitechstore.online/public-images/3.jpg",
+                    "https://snopitechstore.online/public-images/4.jpg",
+                    "https://snopitechstore.online/public-images/5.jpg",
+                    "https://snopitechstore.online/public-images/6.jpg"
+                ],
+                specs: {
+                    processor: "Apple M2 Chip",
+                    ram: "8GB Unified Memory",
+                    storage: "256GB SSD",
+                    display: "13.6\" Liquid Retina",
+                    graphics: "8-core GPU",
+                    condition: "Certified Refurbished"
+                },
+                description: "Redesigned MacBook Air with the powerful M2 chip. Superfast performance in an incredibly thin and light design."
+            },
+            {
+                id: 3,
+                brand: "lenovo",
+                type: "business",
+                name: "Lenovo ThinkPad X1 Carbon Gen 10",
+                images: [
+                    "https://snopitechstore.online/public-images/Lenovo ThinkPad X1 Carbon Gen 10 1.png",
+                    "https://snopitechstore.online/public-images/2.png",
+                    "https://snopitechstore.online/public-images/3.png",
+                    "https://snopitechstore.online/public-images/4.png",
+                    "https://snopitechstore.online/public-images/Lenovo ThinkPad X1 Carbon Gen 10 5.png",
+                    "https://snopitechstore.online/public-images/Lenovo ThinkPad X1 Carbon Gen 10 6.jpg"
+                ],
+                specs: {
+                    processor: "Intel Core i7-1260P",
+                    ram: "16GB LPDDR5",
+                    storage: "1TB PCIe SSD",
+                    display: "14\" WUXGA IPS",
+                    graphics: "Intel Iris Xe",
+                    condition: "Grade A Refurbished"
+                },
+                description: "Premium business laptop with legendary ThinkPad durability. MIL-STD tested and featuring the iconic TrackPoint."
+            },
+            {
+                id: 4,
+                brand: "asus",
+                type: "gaming",
+                name: "ASUS ROG Zephyrus G14",
+                images: [
+                    "https://snopitechstore.online/public-images/ASUS ROG Zephyrus G14 1.jpg",
+                    "https://snopitechstore.online/public-images/ASUS ROG Zephyrus G14 2.jpg",
+                    "https://snopitechstore.online/public-images/ASUS ROG Zephyrus G14 3.jpg",
+                    "https://snopitechstore.online/public-images/ASUS ROG Zephyrus G14 4.jpg",
+                    "https://snopitechstore.online/public-images/ASUS ROG Zephyrus G14 5.jpg",
+                    "https://snopitechstore.online/public-images/ASUS ROG Zephyrus G14 6.jpg"
+                ],
+                specs: {
+                    processor: "AMD Ryzen 9 6900HS",
+                    ram: "16GB DDR5",
+                    storage: "1TB NVMe SSD",
+                    display: "14\" QHD 165Hz",
+                    graphics: "NVIDIA RTX 3060",
+                    condition: "Certified Refurbished"
+                },
+                description: "Powerful gaming laptop in a compact 14-inch form factor. Features AMD Ryzen 9 processor and NVIDIA RTX graphics."
+            },
+            {
+                id: 5,
+                brand: "hp",
+                type: "business",
+                name: "HP EliteBook 840 G9",
+                images: [
+                    "https://snopitechstore.online/public-images/5HP EliteBook 840 G9 1.jpg",
+                    "https://snopitechstore.online/public-images/5HP EliteBook 840 G9 2.jpg",
+                    "https://snopitechstore.online/public-images/5HP EliteBook 840 G9 3.jpg",
+                    "https://snopitechstore.online/public-images/5HP EliteBook 840 G9 4.jpg",
+                    "https://snopitechstore.online/public-images/5HP EliteBook 840 G9 5.jpg",
+                    "https://snopitechstore.online/public-images/5HP EliteBook 840 G9 6.jpg"
+                ],
+                specs: {
+                    processor: "Intel Core i7-1255U",
+                    ram: "16GB DDR5",
+                    storage: "512GB SSD",
+                    display: "14\" FHD Privacy Screen",
+                    graphics: "Intel Iris Xe",
+                    condition: "Grade A Refurbished"
+                },
+                description: "Enterprise-grade business laptop with HP Sure View privacy screen. Built for security and productivity."
+            },
+            {
+                id: 6,
+                brand: "dell",
+                type: "workstation",
+                name: "Dell Precision 5570",
+                images: [
+                    "https://snopitechstore.online/public-images/Dell Precision 5570 1.jpg",
+                    "https://snopitechstore.online/public-images/Dell Precision 5570 2.jpg",
+                    "https://snopitechstore.online/public-images/Dell Precision 5570 3.jpg",
+                    "https://snopitechstore.online/public-images/Dell Precision 5570 4.jpg",
+                    "https://snopitechstore.online/public-images/Dell Precision 5570 5.jpg",
+                    "https://snopitechstore.online/public-images/Dell Precision 5570 6.jpg"
+                ],
+                specs: {
+                    processor: "Intel Core i9-12900H",
+                    ram: "32GB DDR5",
+                    storage: "1TB NVMe SSD",
+                    display: "15.6\" 4K OLED",
+                    graphics: "NVIDIA RTX A2000",
+                    condition: "Certified Refurbished"
+                },
+                description: "Mobile workstation with professional-grade graphics for CAD, 3D modeling, and data science applications."
+            },
+            {
+                id: 7,
+                brand: "lenovo",
+                type: "gaming",
+                name: "Lenovo Legion 5 Pro",
+                images: [
+                    "https://snopitechstore.online/public-images/Lenovo Legion 5 Pro 1.jpg",
+                    "https://snopitechstore.online/public-images/Lenovo Legion 5 Pro 2.png",
+                    "https://snopitechstore.online/public-images/Lenovo Legion 5 Pro 3.png",
+                    "https://snopitechstore.online/public-images/Lenovo Legion 5 Pro 4.jpg",
+                    "https://snopitechstore.online/public-images/Lenovo Legion 5 Pro 5.png",
+                    "https://snopitechstore.online/public-images/Lenovo Legion 5 Pro 6.png"
+                ],
+                specs: {
+                    processor: "AMD Ryzen 7 6800H",
+                    ram: "16GB DDR5",
+                    storage: "1TB NVMe SSD",
+                    display: "16\" QHD 165Hz",
+                    graphics: "NVIDIA RTX 3070 Ti",
+                    condition: "Certified Refurbished"
+                },
+                description: "High-performance gaming laptop with a 16:10 QHD display and advanced cooling system for marathon gaming sessions."
+            },
+            {
+                id: 8,
+                brand: "apple",
+                type: "workstation",
+                name: "Apple MacBook Pro 16\" M1 Pro",
+                images: [
+                    "https://snopitechstore.online/public-images/Apple MacBook Pro 16 M1 Pro 1.jpg",
+                    "https://snopitechstore.online/public-images/Apple MacBook Pro 16 M1 Pro 2.jpg",
+                    "https://snopitechstore.online/public-images/Apple MacBook Pro 16 M1 Pro 3.jpg",
+                    "https://snopitechstore.online/public-images/Apple MacBook Pro 16 M1 Pro 4.png",
+                    "https://snopitechstore.online/public-images/Apple MacBook Pro 16 M1 Pro 5.png",
+                    "https://snopitechstore.online/public-images/Apple MacBook Pro 16 M1 Pro 6.png"
+                ],
+                specs: {
+                    processor: "Apple M1 Pro (10-core)",
+                    ram: "16GB Unified Memory",
+                    storage: "512GB SSD",
+                    display: "16.2\" Liquid Retina XDR",
+                    graphics: "16-core GPU",
+                    condition: "Grade A Refurbished"
+                },
+                description: "Professional laptop with revolutionary M1 Pro chip for incredible performance in video editing, 3D rendering, and development."
+            },
+            {
+                id: 9,
+                brand: "hp",
+                type: "ultrabook",
+                name: "HP Spectre x360 14",
+                images: [
+                    "https://snopitechstore.online/public-images/HP Spectre x360 14 1.jpg",
+                    "https://snopitechstore.online/public-images/HP Spectre x360 14 2.jpg",
+                    "https://snopitechstore.online/public-images/HP Spectre x360 14 3.jpg",
+                    "https://snopitechstore.online/public-images/HP Spectre x360 14 4.jpg",
+                    "https://snopitechstore.online/public-images/HP Spectre x360 14 5.jpg",
+                    "https://snopitechstore.online/public-images/HP Spectre x360 14 6.jpg"
+                ],
+                specs: {
+                    processor: "Intel Core i7-1255U",
+                    ram: "16GB LPDDR4x",
+                    storage: "1TB NVMe SSD",
+                    display: "13.5\" 3K2K OLED Touch",
+                    graphics: "Intel Iris Xe",
+                    condition: "Certified Refurbished"
+                },
+                description: "Convertible 2-in-1 laptop with stunning OLED display and premium gem-cut design. Perfect for creativity and productivity."
+            },
+            {
+                id: 10,
+                brand: "asus",
+                type: "business",
+                name: "ASUS ExpertBook B9",
+                images: [
+                    "https://snopitechstore.online/public-images/ASUS ExpertBook B9 1.jpg",
+                    "https://snopitechstore.online/public-images/ASUS ExpertBook B9 2.jpg",
+                    "https://snopitechstore.online/public-images/ASUS ExpertBook B9 3.jpg",
+                    "https://snopitechstore.online/public-images/ASUS ExpertBook B9 4.jpg",
+                    "https://snopitechstore.online/public-images/ASUS ExpertBook B9 5.png",
+                    "https://snopitechstore.online/public-images/ASUS ExpertBook B9 6.png"
+                ],
+                specs: {
+                    processor: "Intel Core i7-1260P",
+                    ram: "16GB LPDDR5",
+                    storage: "512GB NVMe SSD",
+                    display: "14\" FHD IPS",
+                    graphics: "Intel Iris Xe",
+                    condition: "Grade A Refurbished"
+                },
+                description: "Ultra-light business laptop weighing just 1.9 lbs with military-grade durability and comprehensive security features."
+            },
+            {
+                id: 11,
+                brand: "dell",
+                type: "gaming",
+                name: "Dell Alienware m15 R7",
+                images: [
+                    "https://snopitechstore.online/public-images/Dell Alienware m15 R7 1.jpg",
+                    "https://snopitechstore.online/public-images/Dell Alienware m15 R7 2.jpg",
+                    "https://snopitechstore.online/public-images/Dell Alienware m15 R7 3.jpg",
+                    "https://snopitechstore.online/public-images/Dell Alienware m15 R7 4.jpg",
+                    "https://snopitechstore.online/public-images/Dell Alienware m15 R7 5.jpg",
+                    "https://snopitechstore.online/public-images/Dell Alienware m15 R7 6.jpg"
+                ],
+                specs: {
+                    processor: "Intel Core i7-12700H",
+                    ram: "16GB DDR5",
+                    storage: "1TB NVMe SSD",
+                    display: "15.6\" QHD 240Hz",
+                    graphics: "NVIDIA RTX 3070 Ti",
+                    condition: "Certified Refurbished"
+                },
+                description: "Premium gaming laptop with Alienware's Cryo-Tech cooling technology and per-key RGB AlienFX lighting."
+            },
+            {
+                id: 12,
+                brand: "lenovo",
+                type: "ultrabook",
+                name: "Lenovo Yoga 9i Gen 7",
+                images: [
+                    "https://snopitechstore.online/public-images/Lenovo Yoga 9i Gen 7 1.png",
+                    "https://snopitechstore.online/public-images/Lenovo Yoga 9i Gen 7 2.png",
+                    "https://snopitechstore.online/public-images/Lenovo Yoga 9i Gen 7 3.png",
+                    "https://snopitechstore.online/public-images/Lenovo Yoga 9i Gen 7 4.png",
+                    "https://snopitechstore.online/public-images/Lenovo Yoga 9i Gen 7 5.png",
+                    "https://snopitechstore.online/public-images/Lenovo Yoga 9i Gen 7 6.png"
+                ],
+                specs: {
+                    processor: "Intel Core i7-1260P",
+                    ram: "16GB LPDDR5",
+                    storage: "1TB NVMe SSD",
+                    display: "14\" 4K OLED Touch",
+                    graphics: "Intel Iris Xe",
+                    condition: "Certified Refurbished"
+                },
+                description: "Premium 2-in-1 convertible with rotating soundbar, OLED display, and all-day battery life for ultimate versatility."
+            }
+        ];
+
+        // DOM elements
+        const gallery = document.getElementById('laptopGallery');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const searchInput = document.getElementById('searchInput');
+        const modal = document.getElementById('laptopModal');
+        const closeModal = document.getElementById('closeModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const mainImage = document.getElementById('mainImage');
+        const thumbnailGrid = document.getElementById('thumbnailGrid');
+        const imageCounter = document.getElementById('imageCounter');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalSpecs = document.getElementById('modalSpecs');
+        const modalDescription = document.getElementById('modalDescription');
+        const viewAllBtn = document.getElementById('viewAllBtn');
+
+        // Current image index for modal
+        let currentImageIndex = 0;
+
+        // Initialize gallery
+        function renderGallery(laptopsToRender) {
+            gallery.innerHTML = '';
+            
+            if (laptopsToRender.length === 0) {
+                gallery.innerHTML = `
+                    <div class="no-results">
+                        <i class="fas fa-laptop"></i>
+                        <h3>No laptops found</h3>
+                        <p>Try adjusting your search or filter criteria</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            laptopsToRender.forEach(laptop => {
+                const card = document.createElement('div');
+                card.className = 'laptop-card';
+                card.dataset.brand = laptop.brand;
+                card.dataset.type = laptop.type;
+                
+                card.innerHTML = `
+                    <img src="${laptop.images[0]}" alt="${laptop.name}" class="laptop-img" loading="lazy">
+                    <div class="laptop-info">
+                        <h3>${laptop.name} <span class="laptop-badge">${laptop.type.charAt(0).toUpperCase() + laptop.type.slice(1)}</span></h3>
+                        <div class="laptop-specs">
+                            <div class="spec-item">
+                                <span class="spec-label">Processor:</span>
+                                <span>${laptop.specs.processor}</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">RAM:</span>
+                                <span>${laptop.specs.ram}</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Storage:</span>
+                                <span>${laptop.specs.storage}</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Condition:</span>
+                                <span>${laptop.specs.condition}</span>
+                            </div>
+                        </div>
+                        <div class="laptop-actions">
+                            <button class="btn-details view-details" data-id="${laptop.id}">View Details</button>
+                        </div>
+                    </div>
+                `;
+                
+                gallery.appendChild(card);
+                
+                // Add image fallback
+                const imgElement = card.querySelector('.laptop-img');
+                const fallbackImage = "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80";
+                imgElement.onerror = function() {
+                    this.src = fallbackImage;
+                };
+            });
+            
+            // Add event listeners to the new "View Details" buttons
+            document.querySelectorAll('.view-details').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const laptopId = parseInt(e.target.dataset.id);
+                    openModal(laptopId);
+                });
+            });
+        }
+
+        // Filter functionality
+        function filterLaptops(filter) {
+            if (filter === 'all') {
+                return laptops;
+            }
+            
+            return laptops.filter(laptop => 
+                laptop.brand === filter || laptop.type === filter
+            );
+        }
+
+        // Search functionality
+        function searchLaptops(query) {
+            const lowerQuery = query.toLowerCase();
+            return laptops.filter(laptop => 
+                laptop.name.toLowerCase().includes(lowerQuery) ||
+                laptop.type.toLowerCase().includes(lowerQuery) ||
+                laptop.description.toLowerCase().includes(lowerQuery) ||
+                Object.values(laptop.specs).some(value => 
+                    value.toString().toLowerCase().includes(lowerQuery)
+                )
+            );
+        }
+
+        // Update thumbnail selection
+        function updateThumbnailSelection(index) {
+            const thumbnails = thumbnailGrid.querySelectorAll('.thumbnail');
+            thumbnails.forEach((thumb, i) => {
+                if (i === index) {
+                    thumb.classList.add('active');
+                } else {
+                    thumb.classList.remove('active');
+                }
+            });
+        }
+
+        // Open modal with laptop details
+        function openModal(laptopId) {
+            const laptop = laptops.find(l => l.id === laptopId);
+            
+            if (!laptop) return;
+            
+            // Reset image index
+            currentImageIndex = 0;
+            
+            // Set main image
+            mainImage.src = laptop.images[0];
+            
+            // Clear and populate thumbnails
+            thumbnailGrid.innerHTML = '';
+            laptop.images.forEach((image, index) => {
+                const thumbnail = document.createElement('img');
+                thumbnail.src = image;
+                thumbnail.alt = `${laptop.name} - View ${index + 1}`;
+                thumbnail.className = `thumbnail ${index === 0 ? 'active' : ''}`;
+                thumbnail.dataset.index = index;
+                
+                thumbnail.addEventListener('click', () => {
+                    mainImage.src = image;
+                    currentImageIndex = index;
+                    updateThumbnailSelection(index);
+                    updateImageCounter();
+                });
+                
+                // Add fallback for thumbnail
+                thumbnail.onerror = function() {
+                    this.src = "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80";
+                };
+                
+                thumbnailGrid.appendChild(thumbnail);
+            });
+            
+            // Update image counter
+            updateImageCounter();
+            
+            // Set laptop details
+            const brandDisplay = laptop.brand === 'dell' ? 'Dell' : 
+                                laptop.brand === 'hp' ? 'HP' : 
+                                laptop.brand === 'lenovo' ? 'Lenovo' : 
+                                laptop.brand === 'apple' ? 'Apple' : 
+                                laptop.brand === 'asus' ? 'ASUS' : 
+                                laptop.brand.toUpperCase();
+            
+            modalTitle.innerHTML = `${laptop.name} <span class="laptop-badge">${laptop.type.charAt(0).toUpperCase() + laptop.type.slice(1)}</span>`;
+            modalDescription.textContent = laptop.description;
+            
+            // Build specs HTML
+            let specsHTML = '';
+            for (const [key, value] of Object.entries(laptop.specs)) {
+                const label = key.charAt(0).toUpperCase() + key.slice(1);
+                
+                specsHTML += `
+                    <div class="spec-item">
+                        <span class="spec-label">${label}:</span>
+                        <span>${value}</span>
+                    </div>
+                `;
+            }
+            modalSpecs.innerHTML = specsHTML;
+            
+            // Update shop now link
+            const shopBtn = document.getElementById('shopNowBtn');
+            shopBtn.href = `https://snopitechstore.online/8-2/?laptop=${laptopId}&model=${encodeURIComponent(laptop.name)}`;
+            
+            // Add fallback for main image
+            mainImage.onerror = function() {
+                this.src = "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80";
+            };
+            
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Update image counter
+        function updateImageCounter() {
+            const laptop = laptops.find(l => l.name === modalTitle.textContent.replace(/<[^>]*>/g, ''));
+            if (laptop) {
+                imageCounter.textContent = `Image ${currentImageIndex + 1} of ${laptop.images.length}`;
+            }
+        }
+
+        // Close modal
+        function closeModalFunc() {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            // Render initial gallery
+            renderGallery(laptops);
+            
+            // Filter button events
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    
+                    const filter = button.dataset.filter;
+                    const filteredLaptops = filterLaptops(filter);
+                    renderGallery(filteredLaptops);
+                });
+            });
+            
+            // Search input event
+            searchInput.addEventListener('input', (e) => {
+                const query = e.target.value.trim();
+                
+                if (query.length === 0) {
+                    const activeFilter = document.querySelector('.filter-btn.active').dataset.filter;
+                    const filteredLaptops = filterLaptops(activeFilter);
+                    renderGallery(filteredLaptops);
+                    return;
+                }
+                
+                const searchedLaptops = searchLaptops(query);
+                renderGallery(searchedLaptops);
+            });
+            
+            // Modal close events
+            closeModal.addEventListener('click', closeModalFunc);
+            closeModalBtn.addEventListener('click', closeModalFunc);
+            
+            window.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModalFunc();
+                }
+            });
+            
+            // View All button
+            viewAllBtn.addEventListener('click', () => {
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                document.querySelector('.filter-btn[data-filter="all"]').classList.add('active');
+                renderGallery(laptops);
+                searchInput.value = '';
+            });
+            
+            // Close modal on escape key
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && modal.style.display === 'flex') {
+                    closeModalFunc();
+                }
+                
+                // Arrow key navigation for images
+                if (modal.style.display === 'flex') {
+                    const laptop = laptops.find(l => l.name === modalTitle.textContent.replace(/<[^>]*>/g, ''));
+                    if (laptop) {
+                        if (e.key === 'ArrowRight') {
+                            currentImageIndex = (currentImageIndex + 1) % laptop.images.length;
+                            mainImage.src = laptop.images[currentImageIndex];
+                            updateThumbnailSelection(currentImageIndex);
+                            updateImageCounter();
+                        } else if (e.key === 'ArrowLeft') {
+                            currentImageIndex = (currentImageIndex - 1 + laptop.images.length) % laptop.images.length;
+                            mainImage.src = laptop.images[currentImageIndex];
+                            updateThumbnailSelection(currentImageIndex);
+                            updateImageCounter();
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
